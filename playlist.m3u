@@ -221,6 +221,10 @@ https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_012/Stream/playlist.m3u
 https://sabconetanw.cdn.mangomolo.com/news/smil:news.stream.smil/master.m3u8
 #EXTINF:-1 tvg-id="YadahTV.zw" tvg-chno="111" tvg-name="Yadah TV" tvg-logo="https://i.imgur.com/4BNVhoC.png" tvg-country="ZW" tvg-language="English" group-title="Mali & Afrique",Yadah TV
 https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_018/Stream/playlist.m3u8
+#EXTINF:-1 tvg-id="KTNHome.ke" tvg-chno="112" tvg-name="KTN Home" tvg-logo="https://i.imgur.com/qDJrzNO.png" tvg-country="KE" tvg-language="" group-title="Mali & Afrique",KTN Home
+https://www.standardmedia.co.ke/ktnhome/live
+#EXTINF:-1 tvg-id="JustGospelTV.za" tvg-chno="113" tvg-name="JustGospel TV" tvg-logo="https://tv.justgospelrtv.co.za/logo" tvg-country="ZA" tvg-language="English" group-title="Mali & Afrique",JustGospel TV
+https://tv.justgospelrtv.co.za/hls/stream.m3u8
 #EXTINF:-1 tvg-id="30AGolfKingdom.us" tvg-chno="500" tvg-name="30A Golf Kingdom" tvg-logo="https://i.imgur.com/Lv53nh4.png" tvg-country="US" tvg-language="English" group-title="Sport",30A Golf Kingdom
 https://30a-tv.com/feeds/vidaa/golf.m3u8
 #EXTINF:-1 tvg-id="Africa24Sport.fr" tvg-chno="501" tvg-name="Africa 24 Sport" tvg-logo="https://i0.wp.com/africa24tv.com/wp-content/uploads/2023/12/LOGO-AFRICASPORT-4-HD-sans-fond.png?fit=512%2C107&ssl=1" tvg-country="FR" tvg-language="French" group-title="Sport",Africa 24 Sport
@@ -267,6 +271,10 @@ https://tvr-sport.lg.mncdn.com/tvrsport/smil:tvrsport.smil/playlist.m3u8
 https://rpn.bozztv.com/gusa/gusa-tvsbowling/index.m3u8
 #EXTINF:-1 tvg-id="YES.mv" tvg-chno="522" tvg-name="YES" tvg-logo="https://i.imgur.com/HARIGQl.png" tvg-country="MV" tvg-language="Dhivehi" group-title="Sport",YES
 https://lana.psm.mv/live/yes.m3u8
+#EXTINF:-1 tvg-id="KTVSport.kw" tvg-chno="523" tvg-name="KTV Sport" tvg-logo="https://i.imgur.com/R1hGX1d.png" tvg-country="KW" tvg-language="English, Arabic" group-title="Sport",KTV Sport
+https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8
+#EXTINF:-1 tvg-id="KTVSportPlus.kw" tvg-chno="524" tvg-name="KTV Sport Plus" tvg-logo="https://i.imgur.com/l4oX0gf.png" tvg-country="KW" tvg-language="Arabic" group-title="Sport",KTV Sport Plus
+https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist_b3500000_t64NzIwcA==.m3u8
 #EXTINF:-1 tvg-id="13SiamThai.th" tvg-chno="700" tvg-name="13 Siam Thai" tvg-logo="https://i.imgur.com/FvEp1S2.png" tvg-country="TH" tvg-language="Thai" group-title="Information",13 Siam Thai
 https://live.x2.co.th/live/13livetv-th.m3u8
 #EXTINF:-1 tvg-id="24Horas.es" tvg-chno="701" tvg-name="24 Horas" tvg-logo="https://i.ibb.co/21sXZ3GT/24h.png" tvg-country="ES" tvg-language="Spanish" group-title="Information",24 Horas
@@ -631,6 +639,18 @@ https://live.skystream.in/live/vbcthdpza/index.m3u8
 https://verginanews.gr:8443/hls_live/stream1.m3u8
 #EXTINF:-1 tvg-id="Visir.is" tvg-chno="881" tvg-name="Visir" tvg-logo="https://i.imgur.com/07Vlt6i.jpg" tvg-country="IS" tvg-language="Icelandic" group-title="Information",Visir
 https://live.visir.is/hls-live/visir.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="France24.fr" tvg-chno="882" tvg-name="France 24" tvg-logo="https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540" tvg-country="FR" tvg-language="French" group-title="Information",France 24
+https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_2300.m3u8
+#EXTINF:-1 tvg-id="France24.fr" tvg-chno="883" tvg-name="France 24 Arabic" tvg-logo="https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540" tvg-country="FR" tvg-language="Arabic" group-title="Information",France 24 Arabic
+https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_2300.m3u8
+#EXTINF:-1 tvg-id="France24.fr" tvg-chno="884" tvg-name="France 24 English" tvg-logo="https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540" tvg-country="FR" tvg-language="English" group-title="Information",France 24 English
+https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8
+#EXTINF:-1 tvg-id="France24.fr" tvg-chno="885" tvg-name="France 24 Spanish" tvg-logo="https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540" tvg-country="FR" tvg-language="Spanish" group-title="Information",France 24 Spanish
+https://live.france24.com/hls/live/2037220/F24_ES_HI_HLS/master_2300.m3u8
+#EXTINF:-1 tvg-id="RTENews.ie" tvg-chno="886" tvg-name="RTE News" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/7/78/Updated_RT%C3%89_News_and_Current_Affairs_Logo.png/960px-Updated_RT%C3%89_News_and_Current_Affairs_Logo.png" tvg-country="IE" tvg-language="" group-title="Information",RTE News
+https://live.rte.ie/live/a/channel3/channel3.isml/channel3.m3u8
+#EXTINF:-1 tvg-id="RTPNoticias.pt" tvg-chno="887" tvg-name="RTP Noticias" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpnoticias_2026.png" tvg-country="PT" tvg-language="" group-title="Information",RTP Noticias
+https://streaming-live.rtp.pt/liverepeater/smil:rtpnHD.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="30ATVClassicMovies.us" tvg-chno="1200" tvg-name="30A TV Classic Movies" tvg-logo="" tvg-country="US" tvg-language="English" group-title="Cinéma & Séries",30A TV Classic Movies
 https://30a-tv.com/feeds/pzaz/30atvmovies.m3u8
 #EXTINF:-1 tvg-id="Charge.us" tvg-chno="1201" tvg-name="Charge!" tvg-logo="https://i.imgur.com/1rxmu2u.png" tvg-country="US" tvg-language="English" group-title="Cinéma & Séries",Charge!
@@ -1225,8 +1245,6 @@ https://verso.coopcom.cl/live/SHf6GLCpn4hDSpWdzaDzgX0ciU82/index.m3u8
 https://stream.nuevavidafm.net:3937/live/nuevavidalive.m3u8
 #EXTINF:-1 tvg-id="ZainabiaChannel.in" tvg-chno="2247" tvg-name="Zainabia Channel" tvg-logo="" tvg-country="IN" tvg-language="Urdu, English" group-title="Culture & Religion",Zainabia Channel
 https://zainabia.livebox.co.in/ZainabiaChannelhls/channel.m3u8
-#EXTINF:-1 tvg-id="zenith.fr" tvg-chno="2248" tvg-name="zenith" tvg-logo="https://znth.tv/images/logo.png" tvg-country="FR" tvg-language="French, English" group-title="Culture & Religion",zenith
-https://live.azenagroup.com/zenith/index.ll.m3u8
 #EXTINF:-1 tvg-id="28KanalaTolosa.es" tvg-chno="3000" tvg-name="28 Kanala Tolosa" tvg-logo="https://i.imgur.com/DyvK28q.png" tvg-country="ES" tvg-language="Basque" group-title="Généraliste",28 Kanala Tolosa
 https://streaming.28kanala.eus/hls/z.m3u8
 #EXTINF:-1 tvg-id="30ALuxeLifeDiscovered.us" tvg-chno="3001" tvg-name="30A Luxe Life Discovered" tvg-logo="https://m.media-amazon.com/images/I/51FJ5A0mEyL.jpg" tvg-country="US" tvg-language="English" group-title="Généraliste",30A Luxe Life Discovered
@@ -1904,7 +1922,7 @@ https://live.ntdtv.com/cwlive220/playlist.m3u8
 #EXTINF:-1 tvg-id="NTDTVChina.us" tvg-chno="3337" tvg-name="NTD TV China" tvg-logo="https://i.imgur.com/OpWTWdh.png" tvg-country="US" tvg-language="Chinese" group-title="Généraliste",NTD TV China
 https://live.ntdtv.com/cnlive900/playlist.m3u8
 #EXTINF:-1 tvg-id="NTKTV.ua" tvg-chno="3338" tvg-name="NTK TV" tvg-logo="https://www.ntktv.ua/bitrix/templates/ntk_copy/images/logo.png" tvg-country="UA" tvg-language="Ukrainian" group-title="Généraliste",NTK TV
-https://stream.ntktv.ua/s/ntk/ntk.m3u8
+http://stream.ntktv.ua/s/ntk/ntk.m3u8
 #EXTINF:-1 tvg-id="NukaTV.ec" tvg-chno="3339" tvg-name="Nuka TV" tvg-logo="https://i.imgur.com/4r2Ycju.png" tvg-country="EC" tvg-language="Spanish" group-title="Généraliste",Nuka TV
 https://cloudvideo.servers10.com:8081/8118/index.m3u8
 #EXTINF:-1 tvg-id="NusantaraTV.id" tvg-chno="3340" tvg-name="Nusantara TV" tvg-logo="https://i.imgur.com/viun5hj.png" tvg-country="ID" tvg-language="Indonesian" group-title="Généraliste",Nusantara TV
@@ -2465,3 +2483,35 @@ https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8
 https://live.zitata.tv/direct-hls/playlist.m3u8
 #EXTINF:-1 tvg-id="ZIZTV.kn" tvg-chno="3618" tvg-name="ZIZ TV" tvg-logo="https://i.imgur.com/fB09i6X.png" tvg-country="KN" tvg-language="English" group-title="Généraliste",ZIZ TV
 https://media.slactech.com:1936/ZIZDirect/ZIZDirect/playlist.m3u8
+#EXTINF:-1 tvg-id="BBCFood.us" tvg-chno="3619" tvg-name="BBC Food" tvg-logo="https://i.imgur.com/kcmHcSx.png" tvg-country="US" tvg-language="" group-title="Généraliste",BBC Food
+https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5fb5844bf5514d0007945bda/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel
+#EXTINF:-1 tvg-id="ETB1.es" tvg-chno="3620" tvg-name="ETB 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/ETB1_2022_logo.svg/960px-ETB1_2022_logo.svg.png" tvg-country="ES" tvg-language="" group-title="Généraliste",ETB 1
+https://multimedia.eitb.eus/live-content/etb1hd-hls/master.m3u8
+#EXTINF:-1 tvg-id="ETB2.es" tvg-chno="3621" tvg-name="ETB 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/ETB2_2022_logo.svg/960px-ETB2_2022_logo.svg.png" tvg-country="ES" tvg-language="" group-title="Généraliste",ETB 2
+https://multimedia.eitb.eus/live-content/etb2hd-hls/master.m3u8
+#EXTINF:-1 tvg-id="LCP.fr" tvg-chno="3622" tvg-name="LCP" tvg-logo="https://i.imgur.com/k7UImOJ.png" tvg-country="FR" tvg-language="" group-title="Généraliste",LCP
+https://lcp.fr/le-live-lcp-tnt-5433
+#EXTINF:-1 tvg-id="LibertasTV.hr" tvg-chno="3623" tvg-name="Libertas TV" tvg-logo="https://i.imgur.com/4R4fhbd.png" tvg-country="HR" tvg-language="" group-title="Généraliste",Libertas TV
+https://stream.libertas.tv/memfs/6767a62d-34ce-4756-8df5-0722b0475870.m3u8
+#EXTINF:-1 tvg-id="NuovaTV1.it" tvg-chno="3624" tvg-name="Nuova TV 1" tvg-logo="https://i.imgur.com/zRu9WGh.png" tvg-country="IT" tvg-language="" group-title="Généraliste",Nuova TV 1
+https://nuovatv.net:8443/tv/stream.m3u8
+#EXTINF:-1 tvg-id="RossiniTV.it" tvg-chno="3625" tvg-name="Rossini TV" tvg-logo="https://i.imgur.com/wGKsAk3.png" tvg-country="IT" tvg-language="" group-title="Généraliste",Rossini TV
+https://stream.rossinitv.it/memfs/3bca4ad7-adfc-4610-ac0e-e826743ddc57.m3u8
+#EXTINF:-1 tvg-id="RTE2.ie" tvg-chno="3626" tvg-name="RTE2" tvg-logo="https://i.imgur.com/1RV97tP.png" tvg-country="IE" tvg-language="" group-title="Généraliste",RTE2
+https://live.rte.ie/live/a/channel2/channel2.isml/channel2.m3u8
+#EXTINF:-1 tvg-id="RTEOne.ie" tvg-chno="3627" tvg-name="RTE One" tvg-logo="https://i.imgur.com/8uZSZdS.png" tvg-country="IE" tvg-language="" group-title="Généraliste",RTE One
+https://live.rte.ie/live/a/channel1/channel1.isml/channel1.m3u8
+#EXTINF:-1 tvg-id="RTP1.pt" tvg-chno="3628" tvg-name="RTP 1" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtp1_2026.png" tvg-country="PT" tvg-language="" group-title="Généraliste",RTP 1
+https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="RTPAfrica.pt" tvg-chno="3629" tvg-name="RTP Africa" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpafrica_2026.png" tvg-country="PT" tvg-language="" group-title="Généraliste",RTP Africa
+https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="RTPMadeira.pt" tvg-chno="3630" tvg-name="RTP Madeira" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpmadeira_2026.png" tvg-country="PT" tvg-language="" group-title="Généraliste",RTP Madeira
+https://streaming-live.rtp.pt/liverepeater/smil:rtpmadeira.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="RTPMemoria.pt" tvg-chno="3631" tvg-name="RTP Memoria" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpmemoria_2026.png" tvg-country="PT" tvg-language="" group-title="Généraliste",RTP Memoria
+https://streaming-live.rtp.pt/liverepeater/smil:rtpmem.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="RTPMundo.pt" tvg-chno="3632" tvg-name="RTP Mundo" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/RTP_Mundo.svg/1920px-RTP_Mundo.svg.png" tvg-country="PT" tvg-language="" group-title="Généraliste",RTP Mundo
+https://streaming-live.rtp.pt/liverepeater/smil:rtpi.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="SmashTV.mt" tvg-chno="3633" tvg-name="Smash TV" tvg-logo="https://i.imgur.com/Yg6ZWKu.png" tvg-country="MT" tvg-language="" group-title="Généraliste",Smash TV
+https://stream.smashmalta.com/live/webplayer/livestream/1.m3u8
+#EXTINF:-1 tvg-id="Sundskanalen.se" tvg-chno="3634" tvg-name="Sundskanalen" tvg-logo="https://i.imgur.com/bYB2WqP.png" tvg-country="SE" tvg-language="" group-title="Généraliste",Sundskanalen
+https://stream.sundskanalen.se/live/view/index.m3u8
