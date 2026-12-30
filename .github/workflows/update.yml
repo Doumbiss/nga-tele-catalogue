@@ -1,0 +1,44 @@
+name: Mise à jour du catalogue
+
+on:
+  schedule:
+    # Toutes les 6 heures, à la minute 17 : GitHub retarde souvent les tâches lancées à l'heure pile.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Construire et tester le catalogue
+        run: python update_channels.py
+
+      - name: Publier
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channels.json playlist.m3u data/etat.json
+          if git diff --cached --quiet; then
+            echo "Rien à publier."
+            exit 0
+          fi
+          git commit -m "Catalogue du $(date -u '+%d/%m/%Y %H:%M') UTC"
+          git pull --rebase
+          git push
