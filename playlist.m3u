@@ -27,12 +27,12 @@ https://stream.7info.net/live/7info/index.m3u8
 https://tv.voozmedia.fun/benietv/index.m3u8
 #EXTINF:-1 tvg-id="MiracleTVPlus.ci" tvg-chno="15" tvg-name="Miracle TV+" tvg-logo="https://i.imgur.com/AQ60OYO.png" tvg-country="CI" tvg-language="French" group-title="Mali & Afrique",Miracle TV+
 https://strhlslb01.streamakaci.tv/str_mtv_mtv/str_mtv_multi/playlist.m3u8
-#EXTINF:-1 tvg-id="NTV.ci" tvg-chno="16" tvg-name="NTV" tvg-logo="https://i.imgur.com/qqLXdHz.png" tvg-country="CI" tvg-language="French" group-title="Mali & Afrique",NTV
-https://strhlslb01.streamakaci.tv/str_ntv_ntv/str_ntv_ntv_multi/playlist.m3u8
 #EXTINF:-1 tvg-id="TVAlBayane.ci" tvg-chno="17" tvg-name="TV Al Bayane" tvg-logo="https://i.imgur.com/Xs9oEG8.png" tvg-country="CI" tvg-language="French" group-title="Mali & Afrique",TV Al Bayane
 https://api.albayane.ci/streams/tv/playlist.m3u8
 #EXTINF:-1 tvg-id="AfrikInfoTV.gn" tvg-chno="18" tvg-name="Afrik Info TV" tvg-logo="https://i.imgur.com/hz2LOD8.jpeg" tvg-country="GN" tvg-language="French" group-title="Mali & Afrique",Afrik Info TV
 https://kali.vdopanel.com:3119/hybrid/play.m3u8
+#EXTINF:-1 tvg-id="CaviTV.gn" tvg-chno="19" tvg-name="Cavi TV" tvg-logo="https://i.imgur.com/kwXzUwd.png" tvg-country="GN" tvg-language="French" group-title="Mali & Afrique",Cavi TV
+https://broadlio.com/hls/tv/cavi-tv.m3u8
 #EXTINF:-1 tvg-id="GMDTV.gn" tvg-chno="20" tvg-name="GMD TV" tvg-logo="https://i.imgur.com/RpBi6GM.png" tvg-country="GN" tvg-language="French" group-title="Mali & Afrique",GMD TV
 https://srv1964792.hstgr.cloud/tv/index.m3u8
 #EXTINF:-1 tvg-id="Sahara24.mr" tvg-chno="22" tvg-name="Sahara 24" tvg-logo="https://i.imgur.com/pnzWYwT.png" tvg-country="MR" tvg-language="Arabic" group-title="Mali & Afrique",Sahara 24
@@ -332,7 +332,7 @@ https://amdlive-ch04-ctnd-com.akamaized.net/arirang_4ch/smil:arirang_4ch.smil/pl
 #EXTINF:-1 tvg-id="ArirangTV.kr" tvg-chno="738" tvg-name="Arirang TV UN" tvg-logo="https://i.imgur.com/Asu5pE9.png" tvg-country="KR" tvg-language="English, Korean" group-title="Information",Arirang TV UN
 https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="AsharqNews.sa" tvg-chno="739" tvg-name="Asharq News" tvg-logo="https://i.imgur.com/bqRC3sl.png" tvg-country="SA" tvg-language="Arabic" group-title="Information",Asharq News
-https://live-news.asharq.com/asharq.m3u8
+https://live-news-v2.asharq.com/asharq.m3u8
 #EXTINF:-1 tvg-id="AstraTV.gr" tvg-chno="740" tvg-name="Astra TV" tvg-logo="https://i.imgur.com/oYRPfZm.png" tvg-country="GR" tvg-language="Greek" group-title="Information",Astra TV
 https://server.gointernet.gr/live/livestream.m3u8
 #EXTINF:-1 tvg-id="ASTV.tr" tvg-chno="741" tvg-name="AS TV" tvg-logo="https://asset.artidijitalmedya.com/image/188x188/channels/v1/logo_13.png" tvg-country="TR" tvg-language="Turkish" group-title="Information",AS TV
@@ -383,6 +383,8 @@ https://cbsn-us-vtt.cbsnstream.cbsnews.com/out/v1/ef868690d34144509eda696884bf16
 https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="CCTVPlus2.cn" tvg-chno="764" tvg-name="CCTV+ 2" tvg-logo="https://i.imgur.com/qSg862A.png" tvg-country="CN" tvg-language="Chinese" group-title="Information",CCTV+ 2
 https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="CEACOMTV.bo" tvg-chno="765" tvg-name="CEACOM TV" tvg-logo="https://i.imgur.com/hutdRfk.png" tvg-country="BO" tvg-language="Spanish" group-title="Information",CEACOM TV
+https://eu1.servers10.com:8081/ceacom/index.m3u8
 #EXTINF:-1 tvg-id="CGTN.cn" tvg-chno="766" tvg-name="CGTN" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Estrella_TV_Logo_2020.png/500px-Estrella_TV_Logo_2020.png" tvg-country="CN" tvg-language="English, Chinese" group-title="Information",CGTN
 https://english-livebkali.cgtn.com/live/encgtn.m3u8
 #EXTINF:-1 tvg-id="CGTNArabic.cn" tvg-chno="767" tvg-name="CGTN Arabic" tvg-logo="https://i.imgur.com/AkFFrS7.png" tvg-country="CN" tvg-language="Arabic" group-title="Information",CGTN Arabic
@@ -527,8 +529,6 @@ https://virta2.nopolanews.fi:8443/live/smil:Stream1.smil/playlist.m3u8
 https://videohd.live:19360/8076/8076.m3u8
 #EXTINF:-1 tvg-id="NowMediaTelevision.us" tvg-chno="838" tvg-name="NowMedia Television" tvg-logo="https://i.imgur.com/8m8gy0n.png" tvg-country="US" tvg-language="English" group-title="Information",NowMedia Television
 https://stream-204968.castr.net/64e0c91d08bff3041638aee3/live_a4243540d4b911f0b624bda5e9a32aa9/index.m3u8
-#EXTINF:-1 tvg-id="NowMediaTelevision.us" tvg-chno="839" tvg-name="NowMedia Television Spanish" tvg-logo="https://i.imgur.com/8m8gy0n.png" tvg-country="US" tvg-language="Spanish" group-title="Information",NowMedia Television Spanish
-https://stream-204968.castr.net/64e0c91d08bff3041638aee3/live_a16fa020f4c411f09ddaa1978319689a/index.m3u8
 #EXTINF:-1 tvg-id="OcioNewsTV.es" tvg-chno="840" tvg-name="OcioNews TV" tvg-logo="https://tv.ocionews.com/core/modules/ocionews-tv-platform/assets/channel-logos-cwv/OcioNews-TV-150i.webp?v=20261022" tvg-country="ES" tvg-language="Spanish" group-title="Information",OcioNews TV
 https://stream.ocionews.com/ocionews/index.m3u8
 #EXTINF:-1 tvg-id="OndaValenciaTV.es" tvg-chno="841" tvg-name="Onda Valencia TV" tvg-logo="https://i.imgur.com/6HxLUQd.png" tvg-country="ES" tvg-language="Spanish" group-title="Information",Onda Valencia TV
@@ -679,6 +679,8 @@ http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8
 https://www.streaming507.net:19360/videofabulosa/videofabulosa.m3u8
 #EXTINF:-1 tvg-id="Fame95FM.jm" tvg-chno="1425" tvg-name="Fame95 FM" tvg-logo="https://i.imgur.com/n3PUxes.png" tvg-country="JM" tvg-language="English" group-title="Musique",Fame95 FM
 https://rjrfame-ioriver-cdn.encoders.immergo.tv/master.m3u8
+#EXTINF:-1 tvg-id="FarraPlay.py" tvg-chno="1426" tvg-name="Farra Play" tvg-logo="https://i.imgur.com/bXWzstH.png" tvg-country="PY" tvg-language="Spanish" group-title="Musique",Farra Play
+https://stream.farra.com.py/live/farra_low.m3u8
 #EXTINF:-1 tvg-id="FunVision.be" tvg-chno="1428" tvg-name="Fun Vision" tvg-logo="https://i.imgur.com/AhkKr7Y.png" tvg-country="BE" tvg-language="French" group-title="Musique",Fun Vision
 https://funradiovisionhd.vedge.infomaniak.com/livecast/ik:funradiovisionhd/manifest.m3u8
 #EXTINF:-1 tvg-id="HighVisionTV.us" tvg-chno="1429" tvg-name="High Vision TV" tvg-logo="https://i.imgur.com/zhCgoru.png" tvg-country="US" tvg-language="Persian" group-title="Musique",High Vision TV
@@ -785,8 +787,6 @@ https://streaming.rtvc.gov.co/TV_Radionica_live/live-750/playlist.m3u8
 https://stream.radionl.tv/radionltv/radionltv/playlist.m3u8
 #EXTINF:-1 tvg-id="RadioOnlineEC.ec" tvg-chno="1480" tvg-name="Radio Online EC" tvg-logo="https://i.imgur.com/mZUtvkW.png" tvg-country="EC" tvg-language="Spanish" group-title="Musique",Radio Online EC
 https://video.compuwebecuador.com:3672/live/onlineeclive.m3u8
-#EXTINF:-1 tvg-id="RadioRocafuerteTV.ec" tvg-chno="1481" tvg-name="Radio Rocafuerte TV" tvg-logo="https://i.imgur.com/GPoIN7H.png" tvg-country="EC" tvg-language="Spanish" group-title="Musique",Radio Rocafuerte TV
-https://online.hechosecuador.com:5443/WebRTCApp/streams/Rocafuerte.m3u8
 #EXTINF:-1 tvg-id="RadioRomaniaIasi.ro" tvg-chno="1482" tvg-name="Radio Romania Iasi" tvg-logo="" tvg-country="RO" tvg-language="Romanian" group-title="Musique",Radio Romania Iasi
 https://stream3.srr.ro/live/radio-iasi/playlist.m3u8
 #EXTINF:-1 tvg-id="RadioSuyaiTV.cl" tvg-chno="1484" tvg-name="Radio Suyai TV" tvg-logo="https://stream-tools.zenomedia.com/content/stations/883465cc-a2ee-418a-972d-2c937707687d/image/?keep=w&lu=1775615385000&resize=350x350" tvg-country="CL" tvg-language="Spanish" group-title="Musique",Radio Suyai TV
@@ -885,6 +885,8 @@ https://j78dp346yq5r-hls-live.5centscdn.com/safari/live.stream/playlist.m3u8
 https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8
 #EXTINF:-1 tvg-id="UMSATVUInternacional.bo" tvg-chno="1804" tvg-name="UMSA TVU Internacional" tvg-logo="https://tvu.umsa.bo/documents/780216/12171558/Logo+TVU-Int.png/b67c9c61-7516-e38a-a425-72e61f3824c6?t=1751574228493" tvg-country="BO" tvg-language="Spanish" group-title="Documentaires",UMSA TVU Internacional
 https://edge.enhdtv.com/8026/index.m3u8
+#EXTINF:-1 tvg-id="AsharqDocumentary.sa" tvg-chno="1805" tvg-name="Asharq Documentary" tvg-logo="https://i.imgur.com/v6VsFEt.png" tvg-country="SA" tvg-language="Arabic" group-title="Documentaires",Asharq Documentary
+https://live-documentary.asharq.com/asharq.m3u8
 #EXTINF:-1 tvg-id="3ABNKids.us" tvg-chno="1900" tvg-name="3ABN Kids" tvg-logo="https://i.imgur.com/z3npqO1.png" tvg-country="US" tvg-language="English" group-title="Jeunesse",3ABN Kids
 https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="4FunKids.pl" tvg-chno="1901" tvg-name="4 Fun Kids" tvg-logo="https://i.imgur.com/2JO5Y8c.png" tvg-country="PL" tvg-language="Polish" group-title="Jeunesse",4 Fun Kids
@@ -1092,7 +1094,7 @@ https://alpha.tv.online.tm/hls/ch003.m3u8
 #EXTINF:-1 tvg-id="MISATV.ro" tvg-chno="2192" tvg-name="MISA TV" tvg-logo="https://i.imgur.com/2RxQNm6.png" tvg-country="RO" tvg-language="Romanian" group-title="Culture & Religion",MISA TV
 https://vidl.misatv.ro:5050/MSTV/romanian_720p_baseline/playlist.m3u8
 #EXTINF:-1 tvg-id="MissionTV.us" tvg-chno="2193" tvg-name="Mission TV" tvg-logo="https://i.imgur.com/Hb38BNo.png" tvg-country="US" tvg-language="English" group-title="Culture & Religion",Mission TV
-http://stream.missiontv.com:1935/live/missiontv_720p/playlist.m3u8
+https://6096a9cf11ae5.streamlock.net:1943/live/missiontv/playlist.m3u8
 #EXTINF:-1 tvg-id="MontrealGreekTV.ca" tvg-chno="2194" tvg-name="Montreal Greek TV" tvg-logo="https://i.imgur.com/Y5YnUit.png" tvg-country="CA" tvg-language="Greek, French, English" group-title="Culture & Religion",Montreal Greek TV
 http://live.greektv.ca/hls1/greektv.m3u8
 #EXTINF:-1 tvg-id="MTNATV.cl" tvg-chno="2195" tvg-name="MTNA TV" tvg-logo="https://i.imgur.com/v7SA92F.png" tvg-country="CL" tvg-language="Spanish" group-title="Culture & Religion",MTNA TV
@@ -1113,6 +1115,8 @@ https://zuzenean.oizmendi.eus/hls/z.m3u8
 https://stream.paroledivita.org/paroledivita.m3u8
 #EXTINF:-1 tvg-id="PBC.uk" tvg-chno="2203" tvg-name="PBC" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/10000/10000/skychb1011.png" tvg-country="UK" tvg-language="English" group-title="Culture & Religion",PBC
 https://144.21.55.147/live/pbc/index.m3u8
+#EXTINF:-1 tvg-id="PlenitudeTV.br" tvg-chno="2204" tvg-name="Plenitude TV" tvg-logo="" tvg-country="BR" tvg-language="Portuguese" group-title="Culture & Religion",Plenitude TV
+https://strv.painelvox.top/plenitude/plenitude/playlist.m3u8
 #EXTINF:-1 tvg-id="Radio3.es" tvg-chno="2205" tvg-name="Radio 3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/RNE_Radio_3_2026.svg/500px-RNE_Radio_3_2026.svg.png" tvg-country="ES" tvg-language="Spanish" group-title="Culture & Religion",Radio 3
 https://rtvelivestream.rtve.es/rtvesec/rne/rne3_main.m3u8
 #EXTINF:-1 tvg-id="RadioElSembrador.cl" tvg-chno="2206" tvg-name="Radio El Sembrador" tvg-logo="https://i.imgur.com/gBpMAc3.png" tvg-country="CL" tvg-language="Spanish" group-title="Culture & Religion",Radio El Sembrador
@@ -1243,6 +1247,8 @@ https://sitv.ru/hls/s86.m3u8
 https://stream.a1mediagroep.nl/hls/a1tv.m3u8
 #EXTINF:-1 tvg-id="A2iTV.it" tvg-chno="3013" tvg-name="A2i TV" tvg-logo="https://i.imgur.com/YlDFir7.jpg" tvg-country="IT" tvg-language="English, French" group-title="Généraliste",A2i TV
 https://stream.sen-gt.com/A2itv/myStream/playlist.m3u8
+#EXTINF:-1 tvg-id="AbejalesTV.ve" tvg-chno="3014" tvg-name="AbejalesTV" tvg-logo="https://blogger.googleusercontent.com/img/a/AVvXsEgao1fVZ7tV_ExJErlM5JsI8Rxv5TXJSU7ZE6p-g_qSXOiRKrAjCmX650Aw1PYv6cPqML3eKDQGZ_Z5BPYpeLwwAbZay3g4mpTVBW9Xs5D9nEVPD1i9xfOKQsRCFrOJhBgRt9L9yhfLimbu7S4Ozio2tiZ5uc45lRtyS6RjMpI-Ts1n2m_THG8K19R4STns=w800" tvg-country="VE" tvg-language="Spanish" group-title="Généraliste",AbejalesTV
+https://streamtv.intervenhosting.net:3228/live/abejalestvlive.m3u8
 #EXTINF:-1 tvg-id="ABN.kr" tvg-chno="3015" tvg-name="ABN" tvg-logo="https://www.abn.co.kr/resources/images/logo.png" tvg-country="KR" tvg-language="Korean" group-title="Généraliste",ABN
 https://vod2.abn.co.kr/IPHONE/abn.m3u8
 #EXTINF:-1 tvg-id="Access19.us" tvg-chno="3016" tvg-name="Access 19" tvg-logo="https://i.imgur.com/7F4LJMT.png" tvg-country="US" tvg-language="English" group-title="Généraliste",Access 19
@@ -1421,6 +1427,8 @@ https://streaming.telered.com.ar/provincial/streaming/mystream.m3u8
 http://play.canalsete.com.br:1935/canalsete/xpl-c7_source/playlist.m3u8
 #EXTINF:-1 tvg-id="CanalTaronjaAnoia.es" tvg-chno="3105" tvg-name="Canal Taronja Anoia" tvg-logo="https://i.imgur.com/RP8VcqZ.png" tvg-country="ES" tvg-language="Catalan" group-title="Généraliste",Canal Taronja Anoia
 https://ingest1-video.streaming-pro.com/canaltaronja/anoia/playlist.m3u8
+#EXTINF:-1 tvg-id="CanalTRV.sv" tvg-chno="3106" tvg-name="Canal TRV" tvg-logo="https://i.imgur.com/g5QKQ2E.png" tvg-country="SV" tvg-language="Spanish" group-title="Généraliste",Canal TRV
+https://stream.ontvmx.com/ontv/CNMLXR0Z6FPtGdjcI4/playlist.m3u8
 #EXTINF:-1 tvg-id="CanalUOL.br" tvg-chno="3107" tvg-name="Canal UOL" tvg-logo="" tvg-country="BR" tvg-language="Portuguese" group-title="Généraliste",Canal UOL
 https://video24.mais.uol.com.br/live/6146.m3u8
 #EXTINF:-1 tvg-id="CanalWomtv.co" tvg-chno="3108" tvg-name="Canal Womtv" tvg-logo="https://i.imgur.com/Nr4muMP.jpeg" tvg-country="CO" tvg-language="Spanish" group-title="Généraliste",Canal Womtv
@@ -1443,6 +1451,8 @@ https://micanal.ovh/livestreams/349.MH2YEGDCHBVR.m3u8
 https://cloud.fastchannel.es/manifiest/hls/prog9/catatumbotv.m3u8
 #EXTINF:-1 tvg-id="CAtv.pr" tvg-chno="3117" tvg-name="CAtv" tvg-logo="https://caribbeanadvantage.com/images/CAtv-logo-512.png" tvg-country="PR" tvg-language="Spanish, English" group-title="Généraliste",CAtv
 https://video2.getstreamhosting.com:19360/8216/8216.m3u8
+#EXTINF:-1 tvg-id="CenovisionHD.do" tvg-chno="3118" tvg-name="Cenovision HD" tvg-logo="https://imgur.com/ShPaOvn.jpg" tvg-country="DO" tvg-language="Spanish" group-title="Généraliste",Cenovision HD
+https://5790d294af2dc.streamlock.net/cenovision/cenovision/playlist.m3u8
 #EXTINF:-1 tvg-id="ChacraTV.ar" tvg-chno="3119" tvg-name="Chacra TV" tvg-logo="https://i.imgur.com/gy7AEfO.png" tvg-country="AR" tvg-language="Spanish" group-title="Généraliste",Chacra TV
 https://media.cdnvid.com/public/1tgsjc7hs1kv.m3u8
 #EXTINF:-1 tvg-id="CharoenCable37TV.th" tvg-chno="3120" tvg-name="Charoen Cable 37 TV" tvg-logo="https://www.cabletv.co.th/wp-content/uploads/2023/01/Artboard-3.png" tvg-country="TH" tvg-language="Thai" group-title="Généraliste",Charoen Cable 37 TV
@@ -1681,6 +1691,8 @@ https://directo.huelvatv.com/memfs/fea7d645-d064-45ca-ae1e-31e4fdde255c.m3u8
 http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
 #EXTINF:-1 tvg-id="IlkeTV.tr" tvg-chno="3241" tvg-name="Ilke TV" tvg-logo="https://ilketv.com.tr/wp-content/uploads/2024/06/logo.png" tvg-country="TR" tvg-language="Turkish, Kurdish, Dimili" group-title="Généraliste",Ilke TV
 https://stream.ilketv.com.tr/hls/ilkecanli.m3u8
+#EXTINF:-1 tvg-id="ImperialTV.bo" tvg-chno="3242" tvg-name="Imperial TV" tvg-logo="https://i.ibb.co/8XHSVWY/IMG-20210613-153444.png" tvg-country="BO" tvg-language="Spanish" group-title="Généraliste",Imperial TV
+https://tv.centaurychile.com/imperial/streams/EnCyCiwNLsqEQ2kv2852222720686498.m3u8
 #EXTINF:-1 tvg-id="InteralmeriaTV.es" tvg-chno="3243" tvg-name="Interalmeria TV" tvg-logo="https://i.imgur.com/ulSkAjZ.png" tvg-country="ES" tvg-language="Spanish" group-title="Généraliste",Interalmeria TV
 https://interalmeria.tv/directo/live.m3u8
 #EXTINF:-1 tvg-id="IntermediaTV.ro" tvg-chno="3244" tvg-name="Intermedia TV" tvg-logo="https://i.imgur.com/cNXM4Mu.png" tvg-country="RO" tvg-language="Romanian" group-title="Généraliste",Intermedia TV
@@ -1707,6 +1719,8 @@ https://tv.kanal8.mk/live/kanal8.m3u8
 https://932y4x26ljv8-hls-live.5centscdn.com/victers/tv.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="KlukvaTV.ru" tvg-chno="3256" tvg-name="Klukva TV" tvg-logo="https://static.kion.ru/tv/channels/images/formats/BLACK_AND_WHITE_40b55fc4ef89aea4a0dff4477f5c14e7.png" tvg-country="RU" tvg-language="Russian" group-title="Généraliste",Klukva TV
 https://klukva.mediacdn.ru/cdn/klukva/playlist.m3u8
+#EXTINF:-1 tvg-id="KoraTV.pe" tvg-chno="3258" tvg-name="Kora TV" tvg-logo="https://i.imgur.com/ahBYv4x.png" tvg-country="PE" tvg-language="Spanish" group-title="Généraliste",Kora TV
+https://s3.tvdatta.com:3700/live/jjrtvlive.m3u8
 #EXTINF:-1 tvg-id="KTV1.kw" tvg-chno="3259" tvg-name="KTV 1" tvg-logo="https://i.imgur.com/kG0d8Ay.png" tvg-country="KW" tvg-language="Arabic" group-title="Généraliste",KTV 1
 https://cdn-globecast.akamaized.net/live/eds/kuwait_tv1/hls_roku/index.m3u8
 #EXTINF:-1 tvg-id="KTVBangla.in" tvg-chno="3260" tvg-name="KTV Bangla" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/channel/2f8e3b371c660faa2f43a7f0942948a4.png" tvg-country="IN" tvg-language="Bengali, Santali" group-title="Généraliste",KTV Bangla
@@ -1763,14 +1777,14 @@ https://live.matele.be/hls/live.m3u8
 https://cdn.katapy.io/cache/stream/katapytv/dieu/playlist.m3u8
 #EXTINF:-1 tvg-id="MCOTHD.th" tvg-chno="3287" tvg-name="MCOT HD" tvg-logo="https://i.imgur.com/ejPxGmU.png" tvg-country="TH" tvg-language="Thai" group-title="Généraliste",MCOT HD
 https://mcothd-streaming-edge-cdn.mcot.net/tencentmcot/smil:tencentmcot.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="MetroTV.in" tvg-chno="3288" tvg-name="Metro TV" tvg-logo="https://i.ibb.co/CBgJ4QV/metro-logo.jpg" tvg-country="IN" tvg-language="Telugu" group-title="Généraliste",Metro TV
-https://mercury.streambridge.link:8042/telugu/metrotv/index.m3u8
 #EXTINF:-1 tvg-id="Mijas340TV.es" tvg-chno="3289" tvg-name="Mijas 3.40TV" tvg-logo="https://i.imgur.com/RH1zLLs.png" tvg-country="ES" tvg-language="Spanish" group-title="Généraliste",Mijas 3.40TV
 https://streaming004.gestec-video.com/hls/MIJAS.m3u8
 #EXTINF:-1 tvg-id="MilenialTV.pe" tvg-chno="3290" tvg-name="Milenial TV" tvg-logo="https://i.imgur.com/8ZiNoEa.png" tvg-country="PE" tvg-language="Spanish" group-title="Généraliste",Milenial TV
 https://www.milenial.news/salida/milenial.m3u8
 #EXTINF:-1 tvg-id="MileniumTvi.ec" tvg-chno="3291" tvg-name="Milenium Tvi" tvg-logo="https://i.imgur.com/5aj9LXp.jpeg" tvg-country="EC" tvg-language="Spanish" group-title="Généraliste",Milenium Tvi
 https://app.viloud.tv/hls/channel/c8984eee3163b175a0c725860f53749d.m3u8
+#EXTINF:-1 tvg-id="MiRadioTV.cl" tvg-chno="3292" tvg-name="Mi Radio TV" tvg-logo="https://i.imgur.com/XEpLWJw.png" tvg-country="CL" tvg-language="Spanish" group-title="Généraliste",Mi Radio TV
+https://scl.edge.grupoz.cl/miradio2/live/playlist.m3u8
 #EXTINF:-1 tvg-id="MisionesCuatro.ar" tvg-chno="3293" tvg-name="Misiones Cuatro" tvg-logo="https://i.imgur.com/HXRpRlK.png" tvg-country="AR" tvg-language="Spanish" group-title="Généraliste",Misiones Cuatro
 https://iptv.ixfo.com.ar:30443/live-HD/MISIONES4/playlist.m3u8
 #EXTINF:-1 tvg-id="MithilaNepalTV.np" tvg-chno="3294" tvg-name="Mithila Nepal TV" tvg-logo="https://i.ibb.co/CWn3fH9/1689333550464.jpg" tvg-country="NP" tvg-language="Nepali" group-title="Généraliste",Mithila Nepal TV
@@ -1795,6 +1809,8 @@ https://stream.moranettv.hu/live/index.m3u8
 https://moymir.ru/hls/onair.m3u8
 #EXTINF:-1 tvg-id="MTR.sk" tvg-chno="3304" tvg-name="MTR" tvg-logo="https://www.mtr.sk/img/logo-mtr-0.png" tvg-country="SK" tvg-language="Slovak" group-title="Généraliste",MTR
 https://cdnsk003.panaccess.com/local/Ruzomberok/index.m3u8
+#EXTINF:-1 tvg-id="MTVGuyana.gy" tvg-chno="3305" tvg-name="MTV Guyana" tvg-logo="https://i.imgur.com/Ky70brA.png" tvg-country="GY" tvg-language="English" group-title="Généraliste",MTV Guyana
+https://stream.mtvgy.com/mtvguyana/index.fmp4.m3u8
 #EXTINF:-1 tvg-id="NarTV.fi" tvg-chno="3306" tvg-name="Nar-TV" tvg-logo="https://i.imgur.com/Ht5yePq.png" tvg-country="FI" tvg-language="Swedish" group-title="Généraliste",Nar-TV
 https://streaming.nartv.fi/live/ngrp:NAR_TV.stream_all/playlist.m3u8
 #EXTINF:-1 tvg-id="NasaTV.mk" tvg-chno="3307" tvg-name="Nasa TV" tvg-logo="https://i.imgur.com/9rB4VZy.png" tvg-country="MK" tvg-language="Macedonian" group-title="Généraliste",Nasa TV
@@ -1899,6 +1915,8 @@ https://iptv.peer.biz/live/peertv-it.m3u8
 https://iptv.peer.biz/live/peertv.m3u8
 #EXTINF:-1 tvg-id="PellaTV.gr" tvg-chno="3357" tvg-name="Pella TV" tvg-logo="https://i.imgur.com/JnDXKZo.png" tvg-country="GR" tvg-language="Greek" group-title="Généraliste",Pella TV
 https://video.streams.ovh:1936/pellatv/pellatv/master.m3u8
+#EXTINF:-1 tvg-id="PeraviaVision.do" tvg-chno="3358" tvg-name="Peravia Vision" tvg-logo="https://i.imgur.com/k1Wj5ka.png" tvg-country="DO" tvg-language="Spanish" group-title="Généraliste",Peravia Vision
+https://ss2.tvrdomi.com:1936/peraviavision/peraviavision/playlist.m3u8
 #EXTINF:-1 tvg-id="PHLgovTV.us" tvg-chno="3359" tvg-name="PHLgovTV" tvg-logo="https://i.imgur.com/BmNc3hu.png" tvg-country="US" tvg-language="English" group-title="Généraliste",PHLgovTV
 https://livestream.telvue.com/ctyphiladelphia1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="PlatziTV.es" tvg-chno="3360" tvg-name="Platzi TV" tvg-logo="https://i.imgur.com/vEzeqHP.png" tvg-country="ES" tvg-language="Spanish" group-title="Généraliste",Platzi TV
@@ -1933,6 +1951,8 @@ https://tvdatta.com:3578/live/antenaunolive.m3u8
 https://tvdatta.com:3991/live/guairatvlive.m3u8
 #EXTINF:-1 tvg-id="RadioKollasuyo.bo" tvg-chno="3375" tvg-name="Radio Kollasuyo" tvg-logo="https://kollasuyobucket.s3.amazonaws.com/wp_files/2022/08/01/rk-white-500.png" tvg-country="BO" tvg-language="Spanish" group-title="Généraliste",Radio Kollasuyo
 https://azura2.bitstreaming.net/hls/kollasuyo3/live.m3u8
+#EXTINF:-1 tvg-id="RadioMegaTVAmazonia.bo" tvg-chno="3376" tvg-name="Radio Mega TV Amazonia" tvg-logo="https://i.imgur.com/yzSNWZ3.png" tvg-country="BO" tvg-language="Spanish" group-title="Généraliste",Radio Mega TV Amazonia
+https://ares.disfrutaenlared.com:1936/megatv/megatv/playlist.m3u8
 #EXTINF:-1 tvg-id="RadioMoldova.md" tvg-chno="3377" tvg-name="Radio Moldova" tvg-logo="https://i.imgur.com/wNifDCo.png" tvg-country="MD" tvg-language="Romanian" group-title="Généraliste",Radio Moldova
 https://radiolive.trm.md/hls_rma/actualitati.m3u8
 #EXTINF:-1 tvg-id="RadioMoldovaTineret.md" tvg-chno="3378" tvg-name="Radio Moldova Tineret" tvg-logo="https://i.imgur.com/h2oZuyc.png" tvg-country="MD" tvg-language="Romanian" group-title="Généraliste",Radio Moldova Tineret
@@ -1989,8 +2009,6 @@ https://uzivo.rtrs.tv/tv/live/index.m3u8
 https://rtv21.tv/api/live/cdn/rtv21/index.m3u8
 #EXTINF:-1 tvg-id="RTVDrenthe.nl" tvg-chno="3406" tvg-name="RTV Drenthe" tvg-logo="https://i.imgur.com/UBQCjnG.png" tvg-country="NL" tvg-language="Dutch" group-title="Généraliste",RTV Drenthe
 https://cdn.rtvdrenthe.nl/live/rtvdrenthe/tv/index.m3u8
-#EXTINF:-1 tvg-id="RTVHB.ba" tvg-chno="3407" tvg-name="RTV HB" tvg-logo="https://i.imgur.com/6FNL8Iv.png" tvg-country="BA" tvg-language="Croatian" group-title="Généraliste",RTV HB
-https://prd-hometv-live-open.spectar.tv/ERO_1_083/playlist.m3u8
 #EXTINF:-1 tvg-id="RTVNoviPazar.rs" tvg-chno="3408" tvg-name="RTV Novi Pazar" tvg-logo="https://i.imgur.com/NpyRVyC.png" tvg-country="RS" tvg-language="Serbian" group-title="Généraliste",RTV Novi Pazar
 https://tv.rtvnp.rs/stream.m3u8
 #EXTINF:-1 tvg-id="RTVNuble.cl" tvg-chno="3409" tvg-name="RTV Nuble" tvg-logo="https://i.imgur.com/BDKgDZG.png" tvg-country="CL" tvg-language="Spanish" group-title="Généraliste",RTV Nuble
@@ -2045,6 +2063,8 @@ https://stream-aleph.m.ro/live/Smartv.stream/playlist.m3u8
 https://sproxy.solotv.cl/hls/live/fhd.m3u8
 #EXTINF:-1 tvg-id="SoundViewCommunityMedia.us" tvg-chno="3435" tvg-name="Sound View Community Media" tvg-logo="https://i.imgur.com/3gASzGc.png" tvg-country="US" tvg-language="English" group-title="Généraliste",Sound View Community Media
 https://livestream.telvue.com/soundviewcmt1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="SPCCanal15.bo" tvg-chno="3436" tvg-name="SPC Canal 15" tvg-logo="https://i.imgur.com/8GzjELt.jpeg" tvg-country="BO" tvg-language="Spanish" group-title="Généraliste",SPC Canal 15
+https://183.giatvcdn.com/giatv/giatv-1762252013SPC/1762252013SPC/playlist.m3u8
 #EXTINF:-1 tvg-id="STOUChannel.th" tvg-chno="3437" tvg-name="STOU Channel" tvg-logo="https://i.imgur.com/L3T2QZz.png" tvg-country="TH" tvg-language="Thai" group-title="Généraliste",STOU Channel
 https://stream1.stou.ac.th/live/stou_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="StreekstadCentral.nl" tvg-chno="3438" tvg-name="Streekstad Central" tvg-logo="https://i.imgur.com/9gM6rPb.png" tvg-country="NL" tvg-language="Dutch" group-title="Généraliste",Streekstad Central
@@ -2081,6 +2101,8 @@ https://rtmp.tamtv.com.ve/tmp_hls/stream/index.m3u8
 https://broadcast.tbnpacific.org.au:4430/stream/TBNPacificTV/playlist.m3u8
 #EXTINF:-1 tvg-id="TBSTV.kr" tvg-chno="3454" tvg-name="TBS TV" tvg-logo="https://i.imgur.com/iOnWS6V.png" tvg-country="KR" tvg-language="Korean" group-title="Généraliste",TBS TV
 https://cdntv.tbs.seoul.kr/tbs/tbs_tv_web.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="TDTMultimedia.bo" tvg-chno="3455" tvg-name="TDT Multimedia" tvg-logo="https://i.imgur.com/JkCywl5.png" tvg-country="BO" tvg-language="Spanish" group-title="Généraliste",TDT Multimedia
+https://video01.brascast.com/juan6318/juan6318/playlist.m3u8
 #EXTINF:-1 tvg-id="TEFEivissaiFormentera.es" tvg-chno="3456" tvg-name="TEF Eivissa i Formentera" tvg-logo="https://i.imgur.com/WVVIDoA.png" tvg-country="ES" tvg-language="Catalan, Spanish" group-title="Généraliste",TEF Eivissa i Formentera
 https://tef.servertv.online:3268/live/teflive.m3u8
 #EXTINF:-1 tvg-id="Tele7ABCHD.ro" tvg-chno="3457" tvg-name="Tele7ABC HD" tvg-logo="https://i.imgur.com/CheqyWH.png" tvg-country="RO" tvg-language="Romanian" group-title="Généraliste",Tele7ABC HD
@@ -2217,6 +2239,8 @@ https://videoserver.tmcreativos.com:19360/gkemzxrrmr/gkemzxrrmr.m3u8
 https://stream2.nmih.hu:4102/live.m3u8
 #EXTINF:-1 tvg-id="TVPanorama.sk" tvg-chno="3524" tvg-name="TV Panorama" tvg-logo="https://i.imgur.com/0YtCG4Y.png" tvg-country="SK" tvg-language="Slovak" group-title="Généraliste",TV Panorama
 https://public.live.rebit.tv/live/20750f0b-e12d-4915-a4c3-47c5db9ccbf6/main.m3u8
+#EXTINF:-1 tvg-id="TVPiKanal.rs" tvg-chno="3525" tvg-name="TV Pi Kanal" tvg-logo="https://i.imgur.com/8ugnFa3.png" tvg-country="RS" tvg-language="Serbian" group-title="Généraliste",TV Pi Kanal
+https://stream.pikanal.rs/pikanal/pgm.m3u8
 #EXTINF:-1 tvg-id="TVPrato.it" tvg-chno="3526" tvg-name="TV Prato" tvg-logo="https://i.imgur.com/72mAJtf.png" tvg-country="IT" tvg-language="Italian" group-title="Généraliste",TV Prato
 https://live.mariatvcdn.com/tvprato/2db0dd5674586686a867ec52c3aa8e06.sdp/index.m3u8
 #EXTINF:-1 tvg-id="TVPRO.ru" tvg-chno="3527" tvg-name="TV PRO" tvg-logo="https://i.imgur.com/sbuSefI.png" tvg-country="RU" tvg-language="Russian" group-title="Généraliste",TV PRO
@@ -2347,10 +2371,14 @@ https://stream.vasarhelyitelevizio.hu/stream/stream.m3u8
 https://playlist.fasttvcdn.com/pl/rfrk9821hdy9dayo8wfyha/kltr-sanat-tv/playlist.m3u8
 #EXTINF:-1 tvg-id="VentdelnordTV.es" tvg-chno="3591" tvg-name="Ventdelnord TV" tvg-logo="https://i.imgur.com/6sUkVOd.png" tvg-country="ES" tvg-language="Spanish" group-title="Généraliste",Ventdelnord TV
 https://ventdelnord.tv:8080/hls/directe.m3u8
+#EXTINF:-1 tvg-id="VeoTelevision.co" tvg-chno="3592" tvg-name="Veo Television" tvg-logo="https://i.imgur.com/9tZae88.png" tvg-country="CO" tvg-language="Spanish" group-title="Généraliste",Veo Television
+https://movil.ejeserver.com/live/veotv.m3u8
 #EXTINF:-1 tvg-id="VilayetTV.az" tvg-chno="3593" tvg-name="Vilayet TV" tvg-logo="https://vilayet.tv/wp-content/uploads/elementor/thumbs/logo-q3w2md1u47q39x7d0004wqzz74xdv1glw356ex6ph0.png" tvg-country="AZ" tvg-language="Azerbaijani, Arabic" group-title="Généraliste",Vilayet TV
 https://nl.livekadeh.com/hls2/vilayet.m3u8
 #EXTINF:-1 tvg-id="VillaManteroTV.ar" tvg-chno="3594" tvg-name="Villa Mantero TV" tvg-logo="https://i.imgur.com/mmEenTm.png" tvg-country="AR" tvg-language="Spanish" group-title="Généraliste",Villa Mantero TV
 https://micanal.ovh/livestreams/515.AUTOOAAZ721F.m3u8
+#EXTINF:-1 tvg-id="Vision3000.do" tvg-chno="3595" tvg-name="Vision 3000" tvg-logo="https://i.imgur.com/mogsnzp.png" tvg-country="DO" tvg-language="Spanish" group-title="Généraliste",Vision 3000
+https://ss2.tvrdomi.com:1936/vision3000/vision3000/playlist.m3u8
 #EXTINF:-1 tvg-id="VoATVChina.cn" tvg-chno="3596" tvg-name="VoA TV China" tvg-logo="https://i.imgur.com/XCTZkoq.png" tvg-country="CN" tvg-language="Chinese" group-title="Généraliste",VoA TV China
 https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlist.m3u8
 #EXTINF:-1 tvg-id="VoceaBasarabieiTV.md" tvg-chno="3597" tvg-name="Vocea Basarabiei TV" tvg-logo="https://i.imgur.com/irP8QLs.png" tvg-country="MD" tvg-language="Romanian" group-title="Généraliste",Vocea Basarabiei TV
@@ -2419,8 +2447,6 @@ https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8
 https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="RTPMadeira.pt" tvg-chno="3630" tvg-name="RTP Madeira" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpmadeira_2026.png" tvg-country="PT" tvg-language="" group-title="Généraliste",RTP Madeira
 https://streaming-live.rtp.pt/liverepeater/smil:rtpmadeira.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="RTPMemoria.pt" tvg-chno="3631" tvg-name="RTP Memoria" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpmemoria_2026.png" tvg-country="PT" tvg-language="" group-title="Généraliste",RTP Memoria
-https://streaming-live.rtp.pt/liverepeater/smil:rtpmem.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="RTPMundo.pt" tvg-chno="3632" tvg-name="RTP Mundo" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/RTP_Mundo.svg/1920px-RTP_Mundo.svg.png" tvg-country="PT" tvg-language="" group-title="Généraliste",RTP Mundo
 https://streaming-live.rtp.pt/liverepeater/smil:rtpi.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="SmashTV.mt" tvg-chno="3633" tvg-name="Smash TV" tvg-logo="https://i.imgur.com/Yg6ZWKu.png" tvg-country="MT" tvg-language="" group-title="Généraliste",Smash TV
