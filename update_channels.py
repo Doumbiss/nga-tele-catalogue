@@ -333,7 +333,8 @@ async def health(session, url):
     try:
         base, text = await read(session, url, USER_AGENT, MAX_PLAYLIST, STREAM_TIMEOUT)
         if ".m3u8" not in url and not text.startswith("#EXTM3U"):
-            return "ok" if text else "mort"
+            # Certaines listes donnent la page web de la chaîne à la place de son flux.
+            return "ok" if text and not re.match(r"(<\?xml[^>]*>\s*)?(<!--.*?-->\s*)*<(!doctype html|html|head)\b", text, re.I | re.S) else "mort"
         if not text.startswith("#EXTM3U"):
             return "mort"
         lines = [line.strip() for line in text.splitlines()]
@@ -449,6 +450,15 @@ def survives(url, verdict, verified, state):
     return state.failures[url] < FAILURES_BEFORE_REMOVAL[verdict]
 
 
+def folder(url):
+    return url.partition("?")[0].rpartition("/")[0]
+
+
+def dead_folders(mali):
+    """Dossiers dont aucune adresse n'a répondu au Mali : les autres qualités de la même chaîne n'y répondront pas non plus."""
+    return {folder(url) for url, row in mali.items() if row["repond"] != "oui"} - {folder(url) for url, row in mali.items() if row["repond"] == "oui"}
+
+
 def assign_numbers(items, state):
     """Un numéro attribué ne change plus, même si la chaîne disparaît puis revient."""
     taken = set(state.numbers.values())
@@ -543,6 +553,7 @@ async def main(test):
     state = State.load()
     with VERIFICATION.open(encoding="utf-8") as f:
         mali = {row["flux"]: row for row in csv.DictReader(f)}
+    dead = dead_folders(mali)
     connector = aiohttp.TCPConnector(limit=0, ttl_dns_cache=600)
     async with aiohttp.ClientSession(connector=connector, trust_env=True) as session:
         async def download(url):
@@ -564,7 +575,7 @@ async def main(test):
             seen.add(stream.url)
             tested = mali.get(stream.url)
             # Un flux qui ne répond pas au Mali n'a pas sa place ici, même s'il répond au robot.
-            if (tested and tested["repond"] != "oui") or (stream.geo_blocked and not tested):
+            if (tested and tested["repond"] != "oui") or (not tested and (stream.geo_blocked or folder(stream.url) in dead)):
                 continue
             page = (tested or {}).get("page officielle") or state.proofs.get(stream.url, "")
             stream.proof = evidence(channel, urlparse(stream.url).hostname, page)

@@ -30,7 +30,8 @@ Le robot ouvre chaque flux (délai de 5 secondes) puis sa première variante. Il
 
 - un flux **vérifié au Mali** est retiré après 2 échecs de suite si son adresse a disparu, ou 4 s'il ne répond pas. Un simple refus d'accès ne le retire pas, car il peut viser le robot et non les téléspectateurs ;
 - un flux **jamais testé au Mali** doit répondre à chaque passage ;
-- un flux qui ne répondait pas au Mali n'est pas publié.
+- un flux qui ne répondait pas au Mali n'est pas publié, ni les autres qualités de la même chaîne rangées dans le même dossier ;
+- une page web donnée à la place d'un flux est refusée.
 
 Si moins de la moitié des flux répondent, ou si le catalogue perd d'un coup plus de 30 % de ses chaînes, rien n'est publié et la tâche échoue : l'ancienne version reste en ligne.
 

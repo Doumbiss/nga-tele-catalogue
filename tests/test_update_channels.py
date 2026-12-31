@@ -15,6 +15,7 @@ MEDIA = "#EXTM3U\n#EXTINF:4,\na.ts\n"
 PAGES = {
     "/ok/list.m3u8": MASTER.format("low.m3u8"), "/ok/low.m3u8": MEDIA, "/broken/list.m3u8": MASTER.format("none.m3u8"),
     "/html.m3u8": "<html></html>", "/empty.m3u8": "#EXTM3U\n",
+    "/direct/live": "<!DOCTYPE html><html></html>", "/dash": '<?xml version="1.0"?><MPD></MPD>',
     "/": '<a href="/en-direct">Direct</a>', "/en-direct": '<iframe width="1" src="/player/1"></iframe>',
 }
 
@@ -47,6 +48,7 @@ class Network(unittest.IsolatedAsyncioTestCase):
         expected = {
             "/ok/list.m3u8": "ok", "/ok/low.m3u8": "ok", "/broken/list.m3u8": "mort", "/html.m3u8": "mort",
             "/empty.m3u8": "mort", "/absent.m3u8": "mort", "/refus.m3u8": "refus",
+            "/direct/live": "mort", "/dash": "ok",
         }
         found = await u.check(self.session, [self.url + path for path in expected])
         self.assertEqual(expected, {url.removeprefix(self.url): verdict for url, verdict in found.items()})
@@ -83,6 +85,10 @@ class Rules(unittest.TestCase):
         self.assertEqual([True, False], [u.survives("x", "mort", True, state) for _ in range(2)])
         self.assertTrue(u.survives("x", "ok", True, state))
         self.assertEqual([True, True, True, False], [u.survives("x", "muet", True, state) for _ in range(4)])
+
+    def test_dead_folders(self):
+        mali = {"https://a/x/hd.m3u8": {"repond": "non"}, "https://b/y/1.m3u8": {"repond": "non"}, "https://b/y/2.m3u8?k=1": {"repond": "oui"}}
+        self.assertEqual({"https://a/x"}, u.dead_folders(mali))
 
     def test_build(self):
         channels = [channel("S.fr", "Sport Un", "FR", categories="sports"), channel("M.ml", "Télé Mali"), channel("M2.ml", "Tele Mali"), channel("N.sn", "Dakar", "SN")]
