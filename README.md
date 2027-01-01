@@ -17,8 +17,9 @@ Les listes publiques [iptv-org](https://github.com/iptv-org/iptv) et [Free-TV](h
 Une chaîne n'entre donc dans le catalogue que si son flux est rattaché à son diffuseur :
 
 - il est servi depuis le domaine de son site officiel ;
-- ou son hébergeur a été vérifié à la main (`REVIEWED` dans le script) ;
-- ou une page de son site officiel contient l'adresse du flux.
+- ou son hébergeur ou son domaine a été vérifié à la main (`REVIEWED` et `OWN_DOMAINS` dans le script) ;
+- ou il est servi par un hébergeur réservé aux télévisions publiques locales (`PUBLIC_ACCESS`) ;
+- ou son site officiel (une page, son lecteur ou ses scripts) contient l'adresse du flux, ou le nom d'hôte que l'hébergeur a donné à cette seule chaîne.
 
 Sont toujours écartés : les chaînes pour adultes, payantes, fermées, signalées par des ayants droit ou sous sanctions, et les flux à jeton.
 
@@ -45,6 +46,9 @@ Une chaîne sans logo n'a pas de champ `logo` : l'application affiche alors ses 
 ## Lancer une mise à jour à la main
 
 Onglet **Actions** > **Mise à jour du catalogue** > **Run workflow**.
+
+Le champ « Recherche complète » reprend tous les flux sans preuve pendant la durée indiquée (60 minutes par exemple).
+Les preuves trouvées servent à la mise à jour suivante.
 
 Sur un ordinateur :
 

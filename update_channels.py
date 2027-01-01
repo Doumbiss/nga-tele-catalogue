@@ -12,7 +12,7 @@ Preuve exigée pour chaque flux, l'une des trois :
   - « revue »   : son hébergeur a été rattaché au diffuseur à la main (liste REVIEWED) ;
   - « site »    : une page du site officiel, ou le lecteur qu'elle intègre, contient son adresse.
 
-Usage : python update_channels.py [--sans-test]
+Usage : python update_channels.py [--sans-test | --recherche MINUTES]
 """
 import argparse
 import asyncio
@@ -55,7 +55,8 @@ PARALLEL_STREAMS = 100
 PARALLEL_SITES = 40
 MAX_PLAYLIST = 64 * 1024
 MAX_PAGE = 600_000
-MAX_PAGES_PER_SITE = 5
+MAX_PAGES_PER_SITE = 14
+MAX_SCRIPTS_PER_PAGE = 4
 DISCOVERY_PER_RUN = 400
 DISCOVERY_SECONDS = 180
 RETRY_DAYS = 30
@@ -115,6 +116,24 @@ REVIEWED = {
     r"3 Stones TV|CMTv Kenya|Capuchin TV|Clergy TV|EBN TV|Elevate TV|GBS TV|GTN TV|HLC TV|ICTV|Kass TV|Lolwe TV|Luyaa TV|MERU TV|MOF TV|Nice TV Kenya|Njata TV|Pillar TV|Raia TV|UTV|Dodoma TV": r"^goliveafrica\.media$",
     r"Somali National TV|SNTV Daljir|Arlaadi TV|Dacwa TV|Saab TV": r"^ap02\.iqplay\.tv$",
     r"Puntland TV|SBC TV": r"\.mediavisionuae\.com$",
+    r"BTL TV|Heaven Bound TV|JCM TV|Mashariki TV|Muugi TV|Ndurumeni TV|Urejesho TV Africa|YOUNIB Media TV": r"^goliveafrica\.media$",
+    r"Esaie 45 Tele|Baraka Television|Espoir TV|Le Monde en 24h|RL PRO TV|Champion TV|Exploits TV": r"^stream\.berosat\.live$",
+    r"AMusic Channel|Morning Cloud TV|Silverbird News 24|Sunna TV": r"^viewmedia\d+\.bozztv\.com$",
+    r"CAM 10 TV|TR24 Television": r"^stream\.it-innov\.com$",
+    r"Diaspora 24|Seneweb TV": r"\.pro-fhi\.net$",
+    r"Tayari West TV": r"\.hydeinnovations\.com$",
+    r"Congo Planet Television": r"\.congoplanet\.com$",
+    r"SABC Lehae": r"^sabctretalh\.cdn\.mangomolo\.com$",
+    r"TV Mana Mocambique": r"\.manasat\.com$",
+    # Chaînes servies depuis le domaine de leur propre groupe
+    r"Maldives TV": r"^lana\.psm\.mv$",
+    r"Al Arabiya.*": r"\.alarabiya\.net$",
+    r"Asharq .*": r"\.asharq\.com$",
+    r"NTD TV.*": r"\.ntdtv\.com$",
+    r"EBS .*": r"\.ebs\.co\.kr$",
+    r"Madani Channel.*": r"\.madanichannel\.tv$",
+    r"Telecontacto": r"\.grupomediosdelnorte\.com$",
+    r"PBS Kids.*": r"\.pbskids\.org$",
     # Grands diffuseurs internationaux gratuits
     r"Africanews .*|Euronews .*": r"^cdn-euronews\.akamaized\.net$",
     r"DW.*": r"^dwamdstream\d+\.akamaized\.net$",
@@ -148,6 +167,18 @@ REVIEWED = {
     r"Futbol": r"^live\.teleradiocom\.tj$",
     r"NASA.*": r"(^|[-.])nasa.*\.(akamaized\.net|gov)$",
 }
+
+# Domaines au nom de la chaîne, contrôlés à la main, quand le site connu est absent ou différent.
+OWN_DOMAINS = set("""
+aljawadain.org asil.tv bucovinatv.ro cjonstyle.net canaloncelive.tv conexion.com.ve cool-channel.com crealatv.com dalitv.com.tw
+eac-news.com eltv.az evi-tv.com ekoturk.net guarotv.net hamburg1.de happyradio.fm i-news.tv imagenuniversaltv.net lavozdemaria.com
+larivision.net msjtv.com mahotsavtv.com meteonews.net milliy.tv ninatv.cl newsnation81.com oromar.tv palmundofm.cl rajtv.tv
+rtvhorizon.nl rtvmaastricht.nl rtvnoord.nl rtvwesterwolde.nl radioaalsmeer.nl rionitv.com rockantenne.de sangeorztv.ro sferatv.pl
+showplus.tv skyfolk.mk studiorhedenlive.nl syritv.al tbnbaltia.eu tgrthaber.com tvkujawy.pl tvufop.com.br tvavicenza.it tvnet.lv
+tainolivetv.com telesafor.com teleunotv.cr telemia.tv thaichaiyo.tv toronto360.tv valamtv.in yoltv.com
+""".split())
+# Hébergeurs réservés aux télévisions publiques locales : mairies, écoles, associations.
+PUBLIC_ACCESS = {"cablecast.tv", "telvue.com", "swagit.com"}
 
 AFRICA = (
     "ML BJ BF CV CI GM GH GN GW LR MR NE NG SN SL TG "  # Ouest, le Mali en tête
@@ -220,6 +251,14 @@ def allowed(channel):
     return channel["is_nsfw"] != "TRUE" and not channel["closed"] and channel["id"] not in EXCLUDED_CHANNELS and site not in EXCLUDED_DOMAINS
 
 
+def same_name(name, domain):
+    """« Tele Uno » et teleunotv.cr : le domaine porte le nom de la chaîne, à « tv » ou « live » près."""
+    def short(text):
+        return re.sub(r"^tv|(tv|live)+$", "", fold(text)) or fold(text)
+
+    return short(name) == short(domain.partition(".")[0])
+
+
 def evidence(channel, host, page=""):
     domain = registrable(host)
     if domain in SANCTIONED_DOMAINS:
@@ -230,6 +269,10 @@ def evidence(channel, host, page=""):
         return ""
     if domain == registrable(urlparse(channel["website"]).hostname or ""):
         return "domaine"
+    if domain in PUBLIC_ACCESS:
+        return "revue"
+    if domain in OWN_DOMAINS and same_name(channel["name"], domain):
+        return "revue"
     if any(re.fullmatch(name, channel["name"]) and re.search(pattern, host) for name, pattern in REVIEWED.items()):
         return "revue"
     return ""
@@ -363,15 +406,23 @@ async def check(session, urls):
     return dict(await asyncio.gather(*(one(url) for url in urls)))
 
 
+# Scripts du lecteur : l'adresse du flux y est souvent écrite plutôt que dans la page.
+SCRIPT = re.compile(r"""<script[^>]*?\ssrc\s*=\s*["']([^"'#]+)""", re.I)
+LIBRARY = re.compile(r"jquery|bootstrap|wp-includes|analytics|gtag|recaptcha|cloudflare|googlesyndication|hls(\.min)?\.js|video(\.min)?\.js|jwplayer\.js", re.I)
 LINK = re.compile(r"""<(\w+)[^>]*?\s(?:src|href)\s*=\s*["']([^"'#]+)""", re.I)
 LIVE = re.compile(r"live|direct|vivo|player|watch|stream|canli|diretta|embed|tv|bein|mubasher|direto|en-?ligne", re.I)
 NOT_A_PAGE = re.compile(r"\.(png|jpe?g|gif|svg|css|js|ico|woff2?|webp|pdf|mp4|xml)(\?|$)", re.I)
+# Hôtes communs à tous les clients d'un hébergeur : les trouver sur un site ne prouve rien pour un flux précis.
+SHARED_HOST = re.compile(r"^(\d+\.){3}\d+|^(cdn|live|stream|edge|hls|video|media|www|play|player|tv|s|v|cdnlive)?\d*\.[^.]+\.\w+(:\d+)?$|amazonaws|googleapis|githubusercontent|jmp2\.uk|dacast|castr|wowza\.com|brightcove|uplynk|getpublica")
 SOCIAL = re.compile(r"(^|\.)(facebook|youtube|twitter|x|instagram|google|tiktok|whatsapp|linkedin)\.com$")
 
 
 def links(base, text):
-    """Lecteurs intégrés d'abord, puis pages « direct » du même site."""
+    """Lecteurs intégrés, pages « direct » du même site, puis scripts du même site."""
     frames, pages = [], []
+    domain = registrable(urlparse(base).hostname or "")
+    scripts = [urljoin(base, html.unescape(target.strip())) for target in SCRIPT.findall(text) if not LIBRARY.search(target)]
+    scripts = [url for url in scripts if usable(url) and registrable(urlparse(url).hostname) == domain]
     for tag, target in LINK.findall(text):
         url = urljoin(base, html.unescape(target.strip()))
         host = urlparse(url).hostname or ""
@@ -381,16 +432,21 @@ def links(base, text):
             frames.append(url)
         elif host == urlparse(base).hostname:
             pages.append(url)
-    return frames, pages
+    return frames, pages, scripts[:MAX_SCRIPTS_PER_PAGE]
 
 
-async def official_page(session, stream, website):
-    """Page du site officiel (ou de son lecteur) qui contient l'adresse du flux, sinon une chaîne vide."""
+async def official_page(session, stream, website, own_host=False):
+    """Page du site officiel (ou de son lecteur) qui contient l'adresse du flux, sinon une chaîne vide.
+
+    own_host : l'hébergeur a donné à la chaîne un nom d'hôte pour elle seule, le trouver sur son site suffit.
+    """
     address = re.sub(r"^https?://|\?.*$", "", stream)
     folder = address.rpartition("/")[0]
     wanted = folder + "/" if "/" in folder else address
+    if own_host:
+        wanted = "//" + address.partition("/")[0] + "/"
     queue, seen = [website], set()
-    while queue and len(seen) <= MAX_PAGES_PER_SITE:
+    while queue and len(seen) < MAX_PAGES_PER_SITE:
         page = queue.pop(0)
         if page in seen:
             continue
@@ -404,23 +460,30 @@ async def official_page(session, stream, website):
         text = text.replace("\\/", "/").replace("\\u002F", "/").replace("%2F", "/").replace("%3A", ":").replace("&amp;", "&")
         if wanted in text:
             return page
-        frames, pages = links(base, text)
-        queue = frames + queue + (pages if page == website else [])
+        frames, pages, scripts = links(base, text)
+        # Les scripts passent après les pages : ils sont nombreux et le plus souvent sans rapport.
+        queue = frames + queue + (pages[:MAX_PAGES_PER_SITE // 2] if page == website else []) + scripts
     return ""
 
 
-async def discover(session, candidates, state, today):
-    """Essaie quelques centaines de flux sans preuve par passage : le catalogue s'enrichit sans dépasser le temps imparti."""
+async def discover(session, candidates, users, state, today, minutes=0):
+    """Essaie quelques centaines de flux sans preuve par passage : le catalogue s'enrichit sans dépasser le temps imparti.
+
+    users : chaînes servies par chaque hôte, toutes listes confondues.
+    minutes : recherche complète, qui reprend aussi les flux déjà essayés, pendant cette durée au plus.
+    """
     limit = (today - datetime.timedelta(days=RETRY_DAYS)).isoformat()
-    waiting = [(s, site) for s, site in candidates if state.tried.get(key(s.url), "") < limit][:DISCOVERY_PER_RUN]
+    waiting = candidates if minutes else [(s, site) for s, site in candidates if state.tried.get(key(s.url), "") < limit][:DISCOVERY_PER_RUN]
     slots = asyncio.Semaphore(PARALLEL_SITES)
-    deadline = time.monotonic() + DISCOVERY_SECONDS
+    deadline = time.monotonic() + (minutes * 60 or DISCOVERY_SECONDS)
 
     async def one(stream, website):
         async with slots:
             if time.monotonic() > deadline:
                 return
-            page = await official_page(session, stream.url, website) if await health(session, stream.url) == "ok" else ""
+            host = urlparse(stream.url).netloc
+            own_host = len(users[host]) == 1 and not SHARED_HOST.search(host)
+            page = await official_page(session, stream.url, website, own_host) if await health(session, stream.url) == "ok" else ""
             state.tried[key(stream.url)] = today.isoformat()
             if page:
                 state.proofs[stream.url] = page
@@ -548,7 +611,7 @@ def write(items, now):
     PLAYLIST_M3U.write_text("\n".join(lines) + "\n", "utf-8")
 
 
-async def main(test):
+async def main(test, minutes=0):
     started, now = time.monotonic(), datetime.datetime.now(datetime.timezone.utc)
     state = State.load()
     with VERIFICATION.open(encoding="utf-8") as f:
@@ -593,7 +656,10 @@ async def main(test):
                 sys.exit(f"Seulement {answers} flux sur {len(proven)} répondent : rien n'est publié.")
             alive = [s for s in proven if survives(s.url, verdicts[s.url], s.url in mali, state)]
             africa_first = sorted(candidates, key=lambda c: channels[c[0].channel]["country"] not in AFRICA)
-            await discover(session, africa_first, state, now.date())
+            users = defaultdict(set)
+            for stream in found:
+                users[urlparse(stream.url).netloc].add(stream.channel)
+            await discover(session, africa_first, users, state, now.date(), minutes)
         else:
             alive = [s for s in proven if s.url in mali]
 
@@ -614,4 +680,6 @@ async def main(test):
 if __name__ == "__main__":
     options = argparse.ArgumentParser(description="Met à jour channels.json et playlist.m3u.")
     options.add_argument("--sans-test", action="store_true", help="publie les seuls flux vérifiés au Mali, sans les tester")
-    asyncio.run(main(test=not options.parse_args().sans_test))
+    options.add_argument("--recherche", type=int, default=0, metavar="MINUTES", help="cherche une preuve pour tous les flux, pendant cette durée au plus")
+    chosen = options.parse_args()
+    asyncio.run(main(test=not chosen.sans_test, minutes=chosen.recherche))

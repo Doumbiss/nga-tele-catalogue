@@ -5,6 +5,11 @@ on:
     # Toutes les 6 heures, à la minute 17 : GitHub retarde souvent les tâches lancées à l'heure pile.
     - cron: "17 */6 * * *"
   workflow_dispatch:
+    inputs:
+      recherche:
+        description: "Recherche complète : durée en minutes (0 = mise à jour normale, 120 au plus)"
+        type: number
+        default: 0
 
 permissions:
   contents: write
@@ -16,7 +21,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: ${{ inputs.recherche > 0 && 150 || 20 }}
     steps:
       - uses: actions/checkout@v7
 
@@ -28,7 +33,9 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Construire et tester le catalogue
-        run: python update_channels.py
+        env:
+          RECHERCHE: ${{ inputs.recherche || 0 }}
+        run: python update_channels.py --recherche "$RECHERCHE"
 
       - name: Publier
         run: |

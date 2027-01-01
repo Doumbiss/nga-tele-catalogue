@@ -16,6 +16,7 @@ PAGES = {
     "/ok/list.m3u8": MASTER.format("low.m3u8"), "/ok/low.m3u8": MEDIA, "/broken/list.m3u8": MASTER.format("none.m3u8"),
     "/html.m3u8": "<html></html>", "/empty.m3u8": "#EXTM3U\n",
     "/direct/live": "<!DOCTYPE html><html></html>", "/dash": '<?xml version="1.0"?><MPD></MPD>',
+    "/spa": '<script src="/app.js"></script>', "/app.js": 'play("https://64b1.streamlock.net/autre/a.m3u8")',
     "/": '<a href="/en-direct">Direct</a>', "/en-direct": '<iframe width="1" src="/player/1"></iframe>',
 }
 
@@ -58,6 +59,9 @@ class Network(unittest.IsolatedAsyncioTestCase):
         with patch.object(u, "usable", lambda url: True):
             self.assertEqual(self.url + "/player/1", await u.official_page(self.session, self.url + "/ok/list.m3u8?x=1", self.url + "/"))
             self.assertEqual("", await u.official_page(self.session, "http://ailleurs.tv/a/b.m3u8", self.url + "/"))
+            stream = "https://64b1.streamlock.net/mali/b.m3u8"
+            self.assertEqual("", await u.official_page(self.session, stream, self.url + "/spa"))
+            self.assertEqual(self.url + "/app.js", await u.official_page(self.session, stream, self.url + "/spa", own_host=True))
 
 
 def channel(id, name, country="ML", website="", categories="general"):
@@ -72,6 +76,17 @@ class Rules(unittest.TestCase):
         self.assertEqual("site", u.evidence(site, "cdn.example.com", "https://www.a-tv.ml/direct"))
         self.assertEqual("", u.evidence(site, "live.rttv.com", "https://www.a-tv.ml/direct"))
         self.assertFalse(u.allowed(site | {"is_nsfw": "TRUE"}))
+
+    def test_own_domain(self):
+        self.assertEqual("revue", u.evidence(channel("T.cr", "Tele Uno"), "tv.teleunotv.cr"))
+        self.assertEqual("", u.evidence(channel("X.cr", "Canal X"), "tv.teleunotv.cr"))
+        self.assertEqual("revue", u.evidence(channel("L.us", "City of Loveland TV"), "reflect-cityofloveland-co.cablecast.tv"))
+
+    def test_shared_host(self):
+        for host in ("1.2.3.4:8080", "live.exemple.com", "cdn3.exemple.net", "a.wowza.com", "x.s3.amazonaws.com"):
+            self.assertTrue(u.SHARED_HOST.search(host), host)
+        for host in ("64b16f23efbee.streamlock.net:1943", "ortmmali.5centscdn.com"):
+            self.assertFalse(u.SHARED_HOST.search(host), host)
 
     def test_usable(self):
         self.assertTrue(u.usable("https://a.tv/live.m3u8"))
