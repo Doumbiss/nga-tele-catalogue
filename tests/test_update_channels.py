@@ -59,6 +59,7 @@ class Network(unittest.IsolatedAsyncioTestCase):
         with patch.object(u, "usable", lambda url: True):
             self.assertEqual(self.url + "/player/1", await u.official_page(self.session, self.url + "/ok/list.m3u8?x=1", self.url + "/"))
             self.assertEqual("", await u.official_page(self.session, "http://ailleurs.tv/a/b.m3u8", self.url + "/"))
+            self.assertEqual("", await u.official_page(self.session, self.url + "/ok/autre.m3u8", self.url + "/", shared_folder=True))
             stream = "https://64b1.streamlock.net/mali/b.m3u8"
             self.assertEqual("", await u.official_page(self.session, stream, self.url + "/spa"))
             self.assertEqual(self.url + "/app.js", await u.official_page(self.session, stream, self.url + "/spa", own_host=True))
@@ -94,7 +95,7 @@ class Rules(unittest.TestCase):
 
     def test_usable(self):
         self.assertTrue(u.usable("https://a.tv/live.m3u8"))
-        for url in ("rtmp://a.tv/x", "http://192.168.1.4/x.m3u8", "http://localhost/x.m3u8", "https://a.tv/x.m3u8?token=1"):
+        for url in ("rtmp://a.tv/x", "http://192.168.1.4/x.m3u8", "http://localhost/x.m3u8", "https://a.tv/x.m3u8?token=1", "https://a.tv/x?u=moi&p=secret"):
             self.assertFalse(u.usable(url), url)
 
     def test_failures(self):

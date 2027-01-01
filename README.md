@@ -21,7 +21,9 @@ Une chaîne n'entre donc dans le catalogue que si son flux est rattaché à son 
 - ou il est servi par un hébergeur réservé aux télévisions publiques locales (`PUBLIC_ACCESS`) ;
 - ou son site officiel (une page, son lecteur ou ses scripts) contient l'adresse du flux, ou le nom d'hôte que l'hébergeur a donné à cette seule chaîne.
 
-Sont toujours écartés : les chaînes pour adultes, payantes, fermées, signalées par des ayants droit ou sous sanctions, et les flux à jeton.
+Quand un dossier sert plusieurs chaînes, c'est l'adresse complète du flux qui doit figurer sur le site.
+
+Sont toujours écartés : les chaînes pour adultes, payantes, fermées, signalées par des ayants droit ou sous sanctions, et les flux à jeton ou à mot de passe.
 
 À chaque passage, le robot cherche une preuve pour 400 autres flux au plus. Le catalogue s'enrichit donc peu à peu.
 

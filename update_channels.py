@@ -86,7 +86,7 @@ rttv.com rt.com beltelecom.by smotrim.ru ntv.ru tvzvezda.ru 1tvcrimea.ru rbc.ru 
 """.split())
 SANCTIONED_DOMAINS = set("rttv.com rt.com beltelecom.by smotrim.ru ntv.ru tvzvezda.ru 1tvcrimea.ru rbc.ru presstv.ir snn.ir".split())
 EXCLUDED_CHANNELS = {"TV5MondeAsia.fr", "TV5MondeEurope.fr", "TV5MondeFranceBelgiumSwitzerlandMonaco.fr", "TV5MondePacific.fr", "TV5MondeStyle.fr", "NHKWorldPremium.jp", "AlManar.lb", "UNews.lb",
-                     "Belgorod24.ru", "Groznyj.ru", "Primired.ar", "RedLine.ru", "Soyuzny.ru", "TLPlus.sv", "TLPlusSantaAna.sv"}
+                     "Belgorod24.ru", "Groznyj.ru", "Primired.ar", "RedLine.ru", "Soyuzny.ru", "BotflixKids.us", "RajdhaniTV.bd", "TLPlus.sv", "TLPlusSantaAna.sv"}
 
 # Nom de la chaîne (expression régulière) -> hébergeurs que le diffuseur utilise pour sa diffusion gratuite en ligne.
 REVIEWED = {
@@ -284,7 +284,8 @@ def usable(url):
     host = address.hostname or ""
     if address.scheme not in ("http", "https") or "." not in host or address.path.endswith(".php"):
         return False
-    if re.search(r"token|sid=|hash|expires|auth|sig=", url, re.I) or re.search(r"[\s\"<>]", url):
+    # Un identifiant ou un mot de passe dans l'adresse n'est pas destiné au public.
+    if re.search(r"token|sid=|hash|expires|auth|sig=|[?&](p|pass|password|u|user|username)=", url, re.I) or re.search(r"[\s\"<>]", url):
         return False
     try:
         return ipaddress.ip_address(host).is_global
@@ -444,14 +445,15 @@ def links(base, text):
     return frames, pages, scripts[:MAX_SCRIPTS_PER_PAGE]
 
 
-async def official_page(session, stream, website, own_host=False):
+async def official_page(session, stream, website, own_host=False, shared_folder=False):
     """Page du site officiel (ou de son lecteur) qui contient l'adresse du flux, sinon une chaîne vide.
 
+    shared_folder : le dossier sert plusieurs chaînes, il faut alors trouver l'adresse complète.
     own_host : l'hébergeur a donné à la chaîne un nom d'hôte pour elle seule, le trouver sur son site suffit.
     """
     address = re.sub(r"^https?://|\?.*$", "", stream)
     folder = address.rpartition("/")[0]
-    wanted = folder + "/" if "/" in folder else address
+    wanted = folder + "/" if "/" in folder and not shared_folder else address
     if own_host:
         wanted = "//" + address.partition("/")[0] + "/"
     queue, seen = [website], set()
@@ -478,7 +480,7 @@ async def official_page(session, stream, website, own_host=False):
 async def discover(session, candidates, users, state, today, minutes=0):
     """Essaie quelques centaines de flux sans preuve par passage : le catalogue s'enrichit sans dépasser le temps imparti.
 
-    users : chaînes servies par chaque hôte, toutes listes confondues.
+    users : chaînes servies par chaque hôte et par chaque dossier, toutes listes confondues.
     minutes : recherche complète, qui reprend aussi les flux déjà essayés, pendant cette durée au plus.
     """
     limit = (today - datetime.timedelta(days=RETRY_DAYS)).isoformat()
@@ -493,7 +495,7 @@ async def discover(session, candidates, users, state, today, minutes=0):
             host = urlparse(stream.url).netloc
             own_host = len(users[host]) == 1 and not SHARED_HOST.search(host)
             try:
-                page = await official_page(session, stream.url, website, own_host) if await health(session, stream.url) == "ok" else ""
+                page = await official_page(session, stream.url, website, own_host, len(users[folder(stream.url)]) > 1) if await health(session, stream.url) == "ok" else ""
             except Exception as error:
                 print(f"Site ignoré : {website} ({type(error).__name__}: {error})")
                 page = ""
@@ -672,6 +674,7 @@ async def main(test, minutes=0):
             users = defaultdict(set)
             for stream in found:
                 users[urlparse(stream.url).netloc].add(stream.channel)
+                users[folder(stream.url)].add(stream.channel)
             await discover(session, africa_first, users, state, now.date(), minutes)
         else:
             alive = [s for s in proven if s.url in mali]
