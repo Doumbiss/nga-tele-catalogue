@@ -52,7 +52,7 @@ BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, 
 STREAM_TIMEOUT = 5
 PAGE_TIMEOUT = 8
 PARALLEL_STREAMS = 100
-PARALLEL_SITES = 40
+PARALLEL_SITES = 80
 MAX_PLAYLIST = 64 * 1024
 MAX_PAGE = 600_000
 MAX_PAGES_PER_SITE = 14
@@ -417,16 +417,25 @@ SHARED_HOST = re.compile(r"^(\d+\.){3}\d+|^(cdn|live|stream|edge|hls|video|media
 SOCIAL = re.compile(r"(^|\.)(facebook|youtube|twitter|x|instagram|google|tiktok|whatsapp|linkedin)\.com$")
 
 
+def address(base, target):
+    """Adresse complète d'un lien, ou une chaîne vide s'il est mal écrit : une seule page fautive ne doit pas arrêter le robot."""
+    try:
+        url = urljoin(base, html.unescape(target.strip()))
+        return url if usable(url) else ""
+    except ValueError:
+        return ""
+
+
 def links(base, text):
     """Lecteurs intégrés, pages « direct » du même site, puis scripts du même site."""
     frames, pages = [], []
     domain = registrable(urlparse(base).hostname or "")
-    scripts = [urljoin(base, html.unescape(target.strip())) for target in SCRIPT.findall(text) if not LIBRARY.search(target)]
-    scripts = [url for url in scripts if usable(url) and registrable(urlparse(url).hostname) == domain]
+    scripts = [address(base, target) for target in SCRIPT.findall(text) if not LIBRARY.search(target)]
+    scripts = [url for url in scripts if url and registrable(urlparse(url).hostname) == domain]
     for tag, target in LINK.findall(text):
-        url = urljoin(base, html.unescape(target.strip()))
+        url = address(base, target)
         host = urlparse(url).hostname or ""
-        if not usable(url) or NOT_A_PAGE.search(url) or not LIVE.search(target) or SOCIAL.search(host):
+        if not url or NOT_A_PAGE.search(url) or not LIVE.search(target) or SOCIAL.search(host):
             continue
         if tag.lower() == "iframe":
             frames.append(url)
@@ -483,7 +492,11 @@ async def discover(session, candidates, users, state, today, minutes=0):
                 return
             host = urlparse(stream.url).netloc
             own_host = len(users[host]) == 1 and not SHARED_HOST.search(host)
-            page = await official_page(session, stream.url, website, own_host) if await health(session, stream.url) == "ok" else ""
+            try:
+                page = await official_page(session, stream.url, website, own_host) if await health(session, stream.url) == "ok" else ""
+            except Exception as error:
+                print(f"Site ignoré : {website} ({type(error).__name__}: {error})")
+                page = ""
             state.tried[key(stream.url)] = today.isoformat()
             if page:
                 state.proofs[stream.url] = page

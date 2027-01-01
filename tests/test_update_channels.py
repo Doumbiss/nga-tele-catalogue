@@ -88,6 +88,10 @@ class Rules(unittest.TestCase):
         for host in ("64b16f23efbee.streamlock.net:1943", "ortmmali.5centscdn.com"):
             self.assertFalse(u.SHARED_HOST.search(host), host)
 
+    def test_bad_links(self):
+        text = '<iframe src="http://[live"></iframe><script src="//[x/a.js"></script><iframe src="https://a.tv/live"></iframe>'
+        self.assertEqual((["https://a.tv/live"], [], []), u.links("https://b.tv/", text))
+
     def test_usable(self):
         self.assertTrue(u.usable("https://a.tv/live.m3u8"))
         for url in ("rtmp://a.tv/x", "http://192.168.1.4/x.m3u8", "http://localhost/x.m3u8", "https://a.tv/x.m3u8?token=1"):
